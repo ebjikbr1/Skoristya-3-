@@ -1,16 +1,19 @@
 html,body{overflow:hidden!important;margin:0!important}
 .tracker-wrap,.portrait-flipped .tracker-wrap{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
 .tracker-wrap ~ .modal-shade,.portrait-flipped .tracker-wrap ~ .modal-shade{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
-.tracker-head button:not([data-action="source-route"]):not([data-action="source-category"]):not([data-action="toggle-way"]):not([data-action="toggle-even"]):not([data-action="center-train"]):not(.coord){display:none!important}
-.tracker-bottom button:not(.actual-speed):not([data-action="position"]){display:none!important}
-.tracker-bottom>span:not(#pin-remaining){display:none!important}
-.tracker .train-target,.tracker .length-overlay,.tracker .stopwatch-overlay,.tracker .trip-actions{display:none!important}
-.tracker-head .coord,.tracker-bottom [data-action="position"],.tracker-bottom .actual-speed{pointer-events:none}
-.tracker-head{gap:2%!important;left:2%!important;right:2%!important}
-.tracker-head-left,.tracker-head-right{gap:4px!important}
+.tracker-head button:not([data-action="source-route"]):not([data-action="source-category"]):not([data-action="toggle-way"]):not([data-action="toggle-even"]):not(.mini-center):not(.coord){display:none!important}
+.tracker-head .speed-signs{display:none!important}
+.tracker-bottom button:not(.mini-slope){display:none!important}
+.tracker-bottom>span{display:none!important}
+.tracker .length-overlay,.tracker .stopwatch-overlay,.tracker .trip-actions,.gps-notice,.trip-save-error{display:none!important}
+.tracker-head .coord{pointer-events:none}
+.tracker-head{gap:4px!important;left:2%!important;right:2%!important;top:2%!important;height:20%!important;align-items:center!important;font-size:clamp(9px,3vw,15px)!important}
+.tracker-head-left,.tracker-head-right{gap:3px!important;align-items:center!important}
+.tracker-head .coord{min-width:0!important;font-size:clamp(11px,3.3vw,18px)!important}
+.tracker-head .mini-center{flex:none;font-size:15px;border:1px solid #a1b7be;border-radius:5px;padding:1px 3px}
+.tracker-canvas{top:22%!important;height:62%!important;left:2%!important;width:96%!important;right:2%!important}
+.tracker-bottom{left:2%!important;right:2%!important;bottom:1%!important;height:14%!important;justify-content:flex-end!important;gap:5px!important}
+.tracker-bottom .mini-slope{border:1px solid #a1b7be;border-radius:4px;min-width:26px;line-height:1.1;font-size:17px!important;color:#eee!important}
+.tracker-bottom .mini-slope:first-child::before{content:'↕ ';font-size:10px}
 .modal-shade .modal{max-height:100%!important;max-width:100%!important;overflow:auto!important}
-.gps-notice{pointer-events:none!important}
-.mini-stale .actual-speed,.mini-stale .tracker-head .coord,.mini-stale .current-speed-limit,.mini-stale [data-action="position"],.mini-stale #pin-remaining{visibility:hidden!important}
-
-/* Station tables are outside the compact profile's scope. */
 .station-sheet-button{display:none!important}

@@ -36,7 +36,8 @@ def prepare(source,dest):
     old='modal=null;save();drawTracker();return;\n  }\n\n  const data=Object.fromEntries(new FormData(form));'
     js=need(js,old,'modal=null;save();drawTracker();if(window.parent.__railMiniNative)startGPS(true);return;\n  }\n\n  const data=Object.fromEntries(new FormData(form));')
     js+='\nwindow.railMiniNativeLength=function(length){if(Number.isFinite(length)&&length>0){state.tracker.trainLength=length;state.tracker.trainLengthUnit="m";save();if(screen==="tracker")drawTracker();}};\n'
-    js+='\nsetInterval(()=>{const wrap=document.querySelector(".tracker-wrap");if(!wrap)return;let badge=document.getElementById("mini-fix-state");if(!badge){badge=document.createElement("div");badge.id="mini-fix-state";badge.style.cssText="position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:#39251a;color:white;padding:3px 7px;font:700 11px Arial;pointer-events:none;z-index:8;border-radius:3px";wrap.append(badge)}const s=window.railMiniSnapshot();badge.hidden=s.gps==="fixed";wrap.classList.toggle("mini-stale",s.gps!=="fixed");badge.textContent="Нет достоверного GPS — карта справочная";},500);\n'
+    # No GPS diagnostic overlay in the compact profile.
+    for old,new in json.loads((ROOT/'tools/mini-profile-patches.json').read_text(encoding='utf-8')): js=need(js,old,new)
     (dest/'profile/app-v12.js').write_text(js,encoding='utf-8')
     html=(source/'profile/poehali-source-v7-krem.html').read_text(encoding='utf-8')
     html=need(html,'<script type="module" src="app-v12.js?v=12"></script>','<script src="native-gps.js"></script><script type="module" src="app-v12.js?v=12"></script>')
