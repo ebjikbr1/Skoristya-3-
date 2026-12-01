@@ -1,7 +1,7 @@
 [
   [
     "const desiredVertical=Math.max(.5,h*.0016)*state.tracker.scale;",
-    "const desiredVertical=Math.max(.05,h*.0016)*state.tracker.scale*(state.tracker.miniSlopeScale??1);"
+    "const desiredVertical=Math.max(0,(bottomLimit-topLimit)/Math.max(1,high-low))*(Math.max(1,Math.min(7,state.tracker.miniSlopeStep??4))/7);"
   ],
   [
     "const vertical=Math.min(desiredVertical,(bottomLimit-topLimit)/Math.max(1,high-low));",
@@ -13,7 +13,7 @@
   ],
   [
     "ctx.fillText(part.text,x,h*.27)",
-    "ctx.fillText(part.text,x,Math.max(13,h*.13))"
+    "ctx.fillText(part.text,x,Math.max(13,h*.11))"
   ],
   [
     "const gpsNotice=gpsMessage?",
@@ -33,7 +33,7 @@
   ],
   [
     "  if(action==='center-train'){",
-    "  if(action==='mini-slope-up'||action==='mini-slope-down'){state.tracker.miniSlopeScale=Math.max(.125,Math.min(8,(state.tracker.miniSlopeScale??1)*(action==='mini-slope-up'?1.4:1/1.4)));save();requestProfilePaint();return;}\n  if(action==='center-train'){"
+    "  if(action==='mini-slope-up'||action==='mini-slope-down'){state.tracker.miniSlopeStep=Math.max(1,Math.min(7,(state.tracker.miniSlopeStep??4)+(action==='mini-slope-up'?1:-1)));save();paintProfile();return;}\n  if(action==='center-train'){"
   ],
   [
     "</div><div class=\"tracker-head-right\"><button data-action=\"toggle-way\">",
@@ -54,5 +54,77 @@
   [
     "  const speedObjects=baseSpeedIntervals(sector,activeTrack,state.tracker.way,km*1000)\n    .filter(speed=>speed.to/1000>=minKm&&speed.from/1000<=maxKm);\n  const warningObjects=warningDisplayIntervals(sector,state.tracker.way)\n    .filter(speed=>speed.to/1000>=minKm&&speed.from/1000<=maxKm);\n  const covered=speedObjects.map(speed=>{\n    const a=toX(speed.from/1000),b=toX(speed.to/1000);\n    return [Math.max(0,Math.min(a,b)),Math.min(w,Math.max(a,b))];\n  }).filter(([left,right])=>right>left).sort((a,b)=>a[0]-b[0]);\n  let coveredUntil=0;\n  ctx.fillStyle=railTheme?speedRailGradient:'#555d61';ctx.font=`${Math.max(11,w*.012)}px Arial`;ctx.textAlign='center';\n  const paintMissingSpeed=(left,right)=>{\n    if(right-left<3)return;\n    ctx.fillRect(left,0,right-left,speedBandHeight(80,h));\n    if(right-left>90){ctx.fillStyle='#e4e4e4';ctx.fillText('Н/Д', (left+right)/2,speedBandHeight(80,h)-5);ctx.fillStyle='#555d61';}\n  };\n  for(const [left,right] of covered){if(left>coveredUntil)paintMissingSpeed(coveredUntil,left);coveredUntil=Math.max(coveredUntil,right)}\n  if(coveredUntil<w)paintMissingSpeed(coveredUntil,w);\n  for(const speed of speedObjects){\n    const x1=toX(speed.from/1000),x2=toX(speed.to/1000);\n    const left=Math.max(0,Math.min(x1,x2)),right=Math.min(w,Math.max(x1,x2));\n    if(right>left){ctx.fillStyle=speedFlashOn(speed.key)?'#f4df1d':railTheme?speedRailGradient:speed.inferred?'#647b84':'#587484';ctx.fillRect(left,0,right-left,speedBandHeight(speed.speed,h));if(railTheme){ctx.strokeStyle='#31b9ff';ctx.lineWidth=1.6;ctx.strokeRect(left,0,right-left,speedBandHeight(speed.speed,h));}}\n  }\n  const speedLabelFont=Math.max(15,Math.min(22,w*.021));\n  ctx.font=`bold ${speedLabelFont}px Arial`;ctx.textAlign='center';\n  const verticalSpeedLabels=[];\n  const paintSpeedLabel=(from,to,speed,key)=>{\n    const a=toX(from),b=toX(to),left=Math.max(0,Math.min(a,b)),right=Math.min(w,Math.max(a,b)),width=right-left;\n    if(width<1)return;\n    const label=`${speed} км/ч`,short=String(speed);\n    const shown=ctx.measureText(label).width+8<=width?label:ctx.measureText(short).width+8<=width?short:'';\n    if(!shown){verticalSpeedLabels.push({from,to,speed,key,left,right});return;}\n    const x=(left+right)/2,y=Math.max(speedLabelFont,speedBandHeight(speed,h)-5),flashing=speedFlashOn(key);\n    if(flashing){const textWidth=ctx.measureText(shown).width,fontSize=speedLabelFont;ctx.fillStyle='#f4df1d';ctx.fillRect(x-textWidth/2-5,y-fontSize,textWidth+10,fontSize+5);}\n    ctx.fillStyle=flashing?'#202020':'#f1f1f1';ctx.fillText(shown,x,y);\n  };\n  for(const speed of speedObjects)paintSpeedLabel(speed.from/1000,speed.to/1000,speed.speed,speed.key);\n  ctx.save();ctx.font='bold '+Math.max(17,Math.min(23,w*.025))+'px Arial';ctx.textAlign='left';ctx.fillStyle='#c5f4ff';ctx.strokeStyle='#183d59';ctx.lineWidth=3;\n  for(const g of winterSections(sector,minKm,maxKm)){\n   const left=Math.max(0,Math.min(toX(g.from),toX(g.to))),right=Math.min(w,Math.max(toX(g.from),toX(g.to)));\n   if(right-left<24)continue;\n   const size=Math.max(17,Math.min(23,w*.025));\n   const x=Math.max(left+4,Math.min(right-size-4,w/2-size/2));\n   // The sign in the header can protrude over the canvas. Keep the snowflake below it.\n   const y=Math.min(axisY-8,Math.max(52,h*.16));ctx.strokeText('❄',x,y);ctx.fillText('❄',x,y);\n  }ctx.restore();\n  ctx.save();\n  ctx.font=`${Math.max(9,Math.min(11,w*.008))}px Arial`;\n  ctx.textAlign='left';ctx.fillStyle='#f1f1f1';\n  ctx.shadowColor='#26363d';ctx.shadowBlur=3;\n  for(let i=1;i<speedObjects.length;i++){\n    const before=speedObjects[i-1],after=speedObjects[i];\n    if(before.to!==after.from||before.speed===after.speed)continue;\n    const x=toX(after.from/1000);\n    if(x<0||x>w)continue;\n    ctx.save();ctx.translate(x+4,7);ctx.rotate(Math.PI/2);\n    ctx.fillText(coordinateLabel(after.from/1000),0,0);\n    ctx.restore();\n  }\n  ctx.restore();\n  // Separate temporary-warning layer; order labels and stepped boundaries stay fixed.\n  ctx.save();\n  // Paint each original warning, not merged calculation intervals. Restrictive bands\n  // are painted last; draw labels afterwards so a neighbouring band cannot cover them.\n  for(const warning of warningObjects){\n    const x1=toX(warning.from/1000),x2=toX(warning.to/1000),left=Math.max(0,Math.min(x1,x2)),right=Math.min(w,Math.max(x1,x2));\n    if(right<=left)continue;\n    const height=speedBandHeight(warning.speed,h),width=right-left;\n    ctx.fillStyle='rgba(245,145,34,.82)';ctx.fillRect(left,0,width,height);\n    ctx.strokeStyle='#ffcf6a';ctx.lineWidth=1;ctx.strokeRect(left,0,width,height);\n  }\n  const shownWarningEdges=new Set();\n  for(const warning of warningObjects){\n    const x1=toX(warning.from/1000),x2=toX(warning.to/1000),left=Math.max(0,Math.min(x1,x2)),right=Math.min(w,Math.max(x1,x2));\n    if(right<=left)continue;\n    const height=speedBandHeight(warning.speed,h),width=right-left;\n    const font=Math.max(15,Math.min(22,w*.021)),short=String(warning.speed);\n    ctx.font=`bold ${font}px Arial`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle='#171c20';\n    if(ctx.measureText(short).width+4<=width&&height>=font+4)ctx.fillText(short,(left+right)/2,height-4);\n    else {\n      // A narrow picket has its real width, with a rotated number or a compact callout.\n      const middle=(left+right)/2,tw=ctx.measureText(short).width;\n      if(width>=font&&height>=tw+6){ctx.save();ctx.translate(middle,height-3);ctx.rotate(-Math.PI/2);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(short,0,0);ctx.restore();}\n      else {const x=Math.max(tw/2+3,Math.min(w-tw/2-3,middle)),y=Math.max(height+font+2,font+3);ctx.fillStyle='#f59122';ctx.fillRect(x-tw/2-2,y-font,tw+4,font+3);ctx.fillStyle='#171c20';ctx.fillText(short,x,y);}\n    }\n    const labelEdge=(x,m,isLeft)=>{\n      if(x<0||x>w||shownWarningEdges.has(m))return;\n      shownWarningEdges.add(m);\n      ctx.save();ctx.font=`${Math.max(9,Math.min(11,w*.008))}px Arial`;ctx.fillStyle='#ffd38a';ctx.textAlign='left';ctx.textBaseline='middle';ctx.shadowColor='#222';ctx.shadowBlur=2;\n      ctx.translate(Math.max(5,Math.min(w-5,x+(isLeft?-5:5))),3);ctx.rotate(Math.PI/2);ctx.fillText(coordinateLabel(m/1000),0,0);ctx.restore();\n    };\n    labelEdge(x1,warning.from,x1<=x2);labelEdge(x2,warning.to,x2<x1);\n  }\n  ctx.restore();\n  for(const item of verticalSpeedLabels){\n    const x=(item.left+item.right)/2,short=String(item.speed),fontSize=Math.max(12,Math.min(16,w*.017));\n    ctx.save();ctx.font=`${fontSize}px Arial`;\n    const length=ctx.measureText(short).width,bandHeight=speedBandHeight(item.speed,h);\n    ctx.font=`${Math.max(9,Math.min(11,w*.008))}px Arial`;\n    const coordinatesEnd=7+Math.max(ctx.measureText(coordinateLabel(item.from)).width,ctx.measureText(coordinateLabel(item.to)).width);\n    const inside=bandHeight-coordinatesEnd>length+8;\n    const bottom=inside?bandHeight-3:Math.max(bandHeight+3,coordinatesEnd+3)+length+3;\n    const flash=speedFlashOn(item.key);\n    ctx.fillStyle=flash?'#f4df1d':'#34414a';ctx.fillRect(x-fontSize/2-2,bottom-length-4,fontSize+4,length+6);\n    ctx.translate(x,bottom);ctx.rotate(-Math.PI/2);ctx.font=`bold ${fontSize}px Arial`;ctx.textAlign='left';ctx.textBaseline='middle';\n    ctx.fillStyle=flash?'#202020':'#fff';ctx.fillText(short,0,0);ctx.restore();\n  }\n  ctx.textAlign='left';\n",
     "  ctx.save();ctx.font='bold '+Math.max(17,Math.min(23,w*.025))+'px Arial';ctx.textAlign='left';ctx.fillStyle='#c5f4ff';ctx.strokeStyle='#183d59';ctx.lineWidth=3;\n  for(const g of winterSections(sector,minKm,maxKm)){\n   const left=Math.max(0,Math.min(toX(g.from),toX(g.to))),right=Math.min(w,Math.max(toX(g.from),toX(g.to)));\n   if(right-left<24)continue;\n   const size=Math.max(17,Math.min(23,w*.025));\n   const x=Math.max(left+4,Math.min(right-size-4,w/2-size/2));\n   // The sign in the header can protrude over the canvas. Keep the snowflake below it.\n   const y=Math.min(axisY-8,Math.max(52,h*.16));ctx.strokeText('❄',x,y);ctx.fillText('❄',x,y);\n  }ctx.restore();\n  ctx.textAlign=\"left\";\n"
+  ],
+  [
+    "const profileAxisY = (h,railTheme) => Math.max(0,h-1-h*(railTheme?.985-.55:.92-.55)*.75);",
+    "const profileAxisY = (h,railTheme) => Math.max(0,Math.round(h*.58));"
+  ],
+  [
+    "const topLimit=axisY+3,bottomLimit=bottomY-Math.min(Math.max(36,h*.08),(bottomY-axisY)*.55);",
+    "const topLimit=axisY+3,bottomLimit=Math.max(topLimit,bottomY-17);"
+  ],
+  [
+    "const parts=[{text:incoming==null?'':'('+incoming+') ',color:'#62eb70'},{text:isRight?station.name+' ›':'‹ '+station.name,color:'#838383'},{text:outgoing==null?'':' ('+outgoing+')',color:'#62eb70'}];",
+    "const parts=[{text:isRight?station.name+' ›':'‹ '+station.name,color:'#b3b3b3'}];"
+  ],
+  [
+    "if(matchMedia('(orientation:portrait)').matches){\n    if(document.documentElement.classList.contains('portrait-flipped'))return {x:rect.bottom-event.clientY,y:event.clientX-rect.left};",
+    "if(!window.parent.__railMiniNative&&matchMedia('(orientation:portrait)').matches){\n    if(document.documentElement.classList.contains('portrait-flipped'))return {x:rect.bottom-event.clientY,y:event.clientX-rect.left};"
+  ],
+  [
+    "const axisY=profileAxisY(h,railTheme),bottomY=h-1,headX=w*.273,pxPerKm=w/9.2;",
+    "const axisY=profileAxisY(h,railTheme),bottomY=h-1,headX=w*.273,pxPerKm=w/9.2;\n  const above=n=>Math.max(14,axisY-n*Math.min(1,Math.max(.2,(axisY-24)/122)));"
+  ],
+  [
+    "ctx.moveTo(x,axisY-10);ctx.lineTo(x,axisY-82);",
+    "ctx.moveTo(x,axisY-10);ctx.lineTo(x,above(82));"
+  ],
+  [
+    "ctx.fillText(signal.name,x,axisY-84)",
+    "ctx.fillText(signal.name,x,above(84))"
+  ],
+  [
+    "signalHitBoxes.push({x,top:axisY-100,bottom:axisY-18,object:signal});",
+    "signalHitBoxes.push({x,top:above(100),bottom:axisY-10,object:signal});"
+  ],
+  [
+    "ctx.arc(x,axisY+dy,Math.max(3,w*.003)",
+    "ctx.arc(x,above(-dy),Math.max(2,w*.003)"
+  ],
+  [
+    "signTop=axisY-84",
+    "signTop=above(84)"
+  ],
+  [
+    "const size=Math.max(18,Math.min(25,w*.019)),top=axisY-84;",
+    "const size=Math.max(18,Math.min(25,w*.019)),top=above(84);"
+  ],
+  [
+    "const size=Math.max(24,Math.min(33,w*.026)),top=axisY-122;",
+    "const size=Math.max(18,Math.min(25,w*.026)),top=above(122);"
+  ],
+  [
+    "const drawCoordinate=(coordinate,y=axisY-116)=>{",
+    "const drawCoordinate=(coordinate,y=above(116))=>{"
+  ],
+  [
+    "drawCoordinate(coordinate,axisY-65)",
+    "drawCoordinate(coordinate,above(65))"
+  ],
+  [
+    "drawCoordinate(crossing.coordinate,axisY-116)",
+    "drawCoordinate(crossing.coordinate,above(116))"
+  ],
+  [
+    "const signSize=Math.max(18,Math.min(25,w*.019)),top=axisY-84;",
+    "const above=n=>Math.max(14,axisY-n*Math.min(1,Math.max(.2,(axisY-24)/122)));\n    const signSize=Math.max(18,Math.min(25,w*.019)),top=above(84);"
+  ],
+  [
+    "if(point.y<axisY-90||point.y>axisY-35)return;",
+    "if(point.y<above(90)||point.y>above(35))return;"
+  ],
+  [
+    "      const i=ordered.findIndex(o=>o===station||o.coordinate===station.coordinate&&o.name===station.name),prev=ordered[i-1],next=ordered[i+1];\n      const route=state.tracker.route;\n      const incoming=prev?tripRecorder.norm(prev.name,station.name,route):null;\n      const outgoing=next?tripRecorder.norm(station.name,next.name,route):null;\n",
+    ""
   ]
 ]

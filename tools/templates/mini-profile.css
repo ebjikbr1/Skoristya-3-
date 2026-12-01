@@ -1,19 +1,20 @@
 html,body{overflow:hidden!important;margin:0!important}
 .tracker-wrap,.portrait-flipped .tracker-wrap{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
 .tracker-wrap ~ .modal-shade,.portrait-flipped .tracker-wrap ~ .modal-shade{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
-.tracker-head button:not([data-action="source-route"]):not([data-action="source-category"]):not([data-action="toggle-way"]):not([data-action="toggle-even"]):not(.mini-center):not(.coord){display:none!important}
-.tracker-head .speed-signs{display:none!important}
-.tracker-bottom button:not(.mini-slope){display:none!important}
-.tracker-bottom>span{display:none!important}
+.tracker{--mini-controls:34px}
+.tracker-head button:not([data-action="source-route"]):not([data-action="source-category"]):not([data-action="toggle-way"]):not([data-action="toggle-even"]):not(.mini-center){display:none!important}
+.tracker-head .speed-signs,.tracker-head .coord{display:none!important}
+.tracker-bottom button:not(.mini-slope),.tracker-bottom>span{display:none!important}
 .tracker .length-overlay,.tracker .stopwatch-overlay,.tracker .trip-actions,.gps-notice,.trip-save-error{display:none!important}
-.tracker-head .coord{pointer-events:none}
-.tracker-head{gap:4px!important;left:2%!important;right:2%!important;top:2%!important;height:20%!important;align-items:center!important;font-size:clamp(9px,3vw,15px)!important}
-.tracker-head-left,.tracker-head-right{gap:3px!important;align-items:center!important}
-.tracker-head .coord{min-width:0!important;font-size:clamp(11px,3.3vw,18px)!important}
-.tracker-head .mini-center{flex:none;font-size:15px;border:1px solid #a1b7be;border-radius:5px;padding:1px 3px}
-.tracker-canvas{top:22%!important;height:62%!important;left:2%!important;width:96%!important;right:2%!important}
-.tracker-bottom{left:2%!important;right:2%!important;bottom:1%!important;height:14%!important;justify-content:flex-end!important;gap:5px!important}
-.tracker-bottom .mini-slope{border:1px solid #a1b7be;border-radius:4px;min-width:26px;line-height:1.1;font-size:17px!important;color:#eee!important}
-.tracker-bottom .mini-slope:first-child::before{content:'↕ ';font-size:10px}
+.tracker-head{position:absolute!important;left:4px!important;right:auto!important;top:auto!important;bottom:0!important;width:calc(100% - 76px)!important;height:var(--mini-controls)!important;display:flex!important;gap:4px!important;justify-content:flex-start!important;align-items:center!important;font:600 clamp(10px,3vw,14px)/1 Arial!important;z-index:8}
+.tracker-head-left,.tracker-head-right{display:flex!important;gap:3px!important;align-items:center!important;min-width:0}
+.tracker-head-right{flex:1;justify-content:flex-start}
+.tracker-head button{flex:none!important;min-width:0!important;min-height:28px;touch-action:manipulation}
+.tracker-head .map-location-button,.tracker-head .mini-center,.tracker-head .source-category-button{font-size:inherit!important;border:1px solid #a1b7be;border-radius:5px;padding:2px 4px!important}
+.tracker-head .source-category-button{flex:0 1 auto!important;overflow:hidden;text-overflow:ellipsis}
+.tracker-canvas{top:0!important;bottom:var(--mini-controls)!important;height:calc(100% - var(--mini-controls))!important;left:0!important;width:100%!important;right:0!important}
+.tracker-bottom{left:auto!important;right:4px!important;bottom:0!important;height:var(--mini-controls)!important;width:68px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:3px!important;z-index:9}
+.tracker-bottom .mini-slope{display:grid!important;place-items:center;border:1px solid #a1b7be;border-radius:4px;width:32px;min-width:32px;min-height:29px;line-height:1;font-size:20px!important;color:#eee!important;touch-action:manipulation}
+.tracker-bottom .mini-slope:active{background:#516d79!important}
 .modal-shade .modal{max-height:100%!important;max-width:100%!important;overflow:auto!important}
 .station-sheet-button{display:none!important}
