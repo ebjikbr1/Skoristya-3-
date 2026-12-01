@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse,json,re,shutil,subprocess
+import argparse,hashlib,json,shutil
 from pathlib import Path
 PIN='1549138ef9255a4628d3178d7e81722d16cbcaac'
 ROOT=Path(__file__).resolve().parents[1]
@@ -7,36 +7,25 @@ def need(s,old,new):
     if s.count(old)!=1: raise RuntimeError('Unexpected upstream source: '+old[:120])
     return s.replace(old,new,1)
 def prepare(source,dest):
-    commit=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
-    if commit!=PIN: raise RuntimeError('Unexpected upstream revision '+commit)
-    if subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=no'],text=True).strip(): raise RuntimeError('Modified source')
-    required=['screen-awake.js','profile/app-v12.js','profile/poehali-source-v7-krem.html','profile/styles.css','profile/theme.css','profile/data/profile.json','profile/data/waypoints.json','profile/data/phone-map.json','profile/data/skorostya-map.json','profile/data/neutral-inserts.json','profile/data/obryvnye-mesta.json','crossings.json','running-times.json','winter-tests.json','brake-tests.json','version.json','consist.js','personal-storage.js','site-themes.js','view-route.js','station-sheets/sheets.js','station-sheets/sheets.css']
-    for name in required:
-        if not (source/name).is_file(): raise FileNotFoundError(name)
-    for name in [n for n in required if n.endswith('.json')]: json.loads((source/name).read_text(encoding='utf-8-sig'))
+    commit=PIN
+    manifest=json.loads((ROOT/'tools/upstream-hashes.json').read_text(encoding='utf-8'))
+    if manifest['commit']!=PIN: raise RuntimeError('Unexpected manifest revision')
     if dest.exists(): shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    def copy(rel):
-        target=dest/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source/rel,target)
-    for name in required: copy(name)
-    for p in (source/'profile').iterdir():
-        if p.is_file() and p.suffix in ('.js','.css') and not re.match(r'app(?:-v\d+)?\.js$',p.name): copy(p.relative_to(source))
-    for p in (source/'profile/data').rglob('*.json'): copy(p.relative_to(source))
-    for p in (source/'station-sheets').rglob('*'):
-        if p.is_file() and p.suffix.lower() in ('.json','.js','.css','.svg','.png','.webp'): copy(p.relative_to(source))
-    for p in (source/'profile/source-assets').rglob('*'):
-        if p.is_file() and p.suffix.lower() in ('.wav','.svg','.png','.webp','.css','.html','.js'): copy(p.relative_to(source))
-    imports=re.compile(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)['"](\.{1,2}/[^'"]+\.js)['"]''')
-    scanned=set()
-    while True:
-        pending=[p for p in dest.rglob('*.js') if p not in scanned]
-        if not pending: break
-        for p in pending:
-            scanned.add(p)
-            for spec in imports.findall(p.read_text(encoding='utf-8-sig')):
-                original=((source/p.relative_to(dest)).parent/spec).resolve()
-                rel=original.relative_to(source.resolve())
-                if original.is_file() and not (dest/rel).exists(): copy(rel)
+    for rel,expected in manifest['files'].items():
+        if rel=='profile/data/phone-map.json':
+            parts=sorted((ROOT/'upstream-parts/phone-map').glob('*.part'))
+            if [p.name for p in parts]!=[f'{i:03d}.part' for i in range(10)]: raise RuntimeError('Incomplete profile map')
+            data=b''.join(p.read_bytes() for p in parts)
+        else:
+            data=(source/rel).read_bytes()
+        actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+        if actual!=expected: raise RuntimeError('Upstream content mismatch: '+rel+' '+actual)
+        if rel.endswith('.json'): json.loads(data)
+        target=dest/rel
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes(data)
+    print('Verified',len(manifest['files']),'original resources')
     original=(source/'screen-awake.js').read_text(encoding='utf-8')
     marker='/* MINI – same-origin display of the existing live profile, no second GPS watcher. */'
     if original.count(marker)!=1: raise RuntimeError('Mini source marker changed')

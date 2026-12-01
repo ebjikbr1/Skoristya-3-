@@ -1,0 +1,311 @@
+{
+  "title": "Время хода по перегонам",
+  "source": "Фотография таблицы, предоставленная пользователем",
+  "unit": "минуты",
+  "records": [
+    {
+      "section": "vih-taishet",
+      "ordinal": 1,
+      "from": "Тайшет",
+      "to": "Акульшет",
+      "evenMinutes": 23,
+      "oddMinutes": 22
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 2,
+      "from": "Акульшет",
+      "to": "Топорок",
+      "evenMinutes": 33,
+      "oddMinutes": 37
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 3,
+      "from": "Топорок",
+      "to": "Невельская",
+      "evenMinutes": 8,
+      "oddMinutes": 8
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 4,
+      "from": "Невельская",
+      "to": "Парчум",
+      "evenMinutes": 40,
+      "oddMinutes": 40
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 5,
+      "from": "Парчум",
+      "to": "Разъезд № 9",
+      "evenMinutes": 9,
+      "oddMinutes": 9
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 6,
+      "from": "Разъезд № 9",
+      "to": "Новочунка",
+      "evenMinutes": 8,
+      "oddMinutes": 9
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 7,
+      "from": "Новочунка",
+      "to": "Сосновые Родники",
+      "evenMinutes": 9,
+      "oddMinutes": 11
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 8,
+      "from": "Сосновые Родники",
+      "to": "Чуна",
+      "evenMinutes": 13,
+      "oddMinutes": 11
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 9,
+      "from": "Чуна",
+      "to": "Изыкан",
+      "evenMinutes": 12,
+      "oddMinutes": 11
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 10,
+      "from": "Изыкан",
+      "to": "Таргиз",
+      "evenMinutes": 11,
+      "oddMinutes": 10
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 11,
+      "from": "Таргиз",
+      "to": "Кешево",
+      "evenMinutes": 24,
+      "oddMinutes": 22
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 12,
+      "from": "Кешево",
+      "to": "Торея",
+      "evenMinutes": 20,
+      "oddMinutes": 20
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 13,
+      "from": "Торея",
+      "to": "Огневка",
+      "evenMinutes": 19,
+      "oddMinutes": 21
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 14,
+      "from": "Огневка",
+      "to": "Турма",
+      "evenMinutes": 25,
+      "oddMinutes": 24
+    },
+    {
+      "section": "vih-taishet",
+      "ordinal": 15,
+      "from": "Турма",
+      "to": "Вихоревка",
+      "evenMinutes": 29,
+      "oddMinutes": 27
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 1,
+      "from": "Вихоревка",
+      "to": "Моргудон",
+      "evenMinutes": 18,
+      "oddMinutes": 16
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 2,
+      "from": "Моргудон",
+      "to": "Анзеби",
+      "evenMinutes": 9,
+      "oddMinutes": 10
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 3,
+      "from": "Анзеби",
+      "to": "Галачинский",
+      "evenMinutes": 10,
+      "oddMinutes": 11
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 4,
+      "from": "Галачинский",
+      "to": "Падунские Пороги",
+      "evenMinutes": 25,
+      "oddMinutes": 23
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 5,
+      "from": "Падунские Пороги",
+      "to": "Гидростроитель",
+      "evenMinutes": 15,
+      "oddMinutes": 17
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 6,
+      "from": "Гидростроитель",
+      "to": "Зяба",
+      "evenMinutes": 21,
+      "oddMinutes": 23
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 7,
+      "from": "Зяба",
+      "to": "Пашенный",
+      "evenMinutes": 17,
+      "oddMinutes": 12
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 8,
+      "from": "Пашенный",
+      "to": "Кежемская",
+      "evenMinutes": 25,
+      "oddMinutes": 23
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 9,
+      "from": "Кежемская",
+      "to": "Речушка",
+      "evenMinutes": 25,
+      "oddMinutes": 28
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 10,
+      "from": "Речушка",
+      "to": "Видим",
+      "evenMinutes": 28,
+      "oddMinutes": 20
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 11,
+      "from": "Видим",
+      "to": "Сохатый",
+      "evenMinutes": 21,
+      "oddMinutes": 17
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 12,
+      "from": "Сохатый",
+      "to": "Черная",
+      "evenMinutes": 20,
+      "oddMinutes": 23
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 13,
+      "from": "Черная",
+      "to": "Среднеилимская",
+      "evenMinutes": 31,
+      "oddMinutes": 40
+    },
+    {
+      "section": "kor-vih",
+      "ordinal": 14,
+      "from": "Среднеилимская",
+      "to": "Коршуниха-Ангарская",
+      "evenMinutes": 23,
+      "oddMinutes": 22
+    },
+    {
+      "section": "kor-lena",
+      "ordinal": 1,
+      "from": "Коршуниха-Ангарская",
+      "to": "Хребтовая",
+      "evenMinutes": 28,
+      "oddMinutes": 29
+    },
+    {
+      "section": "kor-lena",
+      "ordinal": 2,
+      "from": "Хребтовая",
+      "to": "Карстовая",
+      "evenMinutes": 18,
+      "oddMinutes": 21
+    },
+    {
+      "section": "kor-lena",
+      "ordinal": 3,
+      "from": "Карстовая",
+      "to": "Семигорск",
+      "evenMinutes": 22,
+      "oddMinutes": 26
+    },
+    {
+      "section": "kor-lena",
+      "ordinal": 4,
+      "from": "Семигорск",
+      "to": "Мерзлотная",
+      "evenMinutes": 10,
+      "oddMinutes": 10
+    },
+    {
+      "section": "kor-lena",
+      "ordinal": 5,
+      "from": "Мерзлотная",
+      "to": "Ручей",
+      "evenMinutes": 40,
+      "oddMinutes": 41
+    },
+    {
+      "section": "kor-lena",
+      "ordinal": 6,
+      "from": "Ручей",
+      "to": "Янталь",
+      "evenMinutes": 10,
+      "oddMinutes": 10
+    },
+    {
+      "section": "kor-lena",
+      "ordinal": 7,
+      "from": "Янталь",
+      "to": "Лена",
+      "evenMinutes": 60,
+      "oddMinutes": 58
+    },
+    {
+      "section": "lena-extension",
+      "ordinal": 1,
+      "from": "Лена",
+      "to": "Якурим",
+      "evenMinutes": 22,
+      "oddMinutes": 22
+    },
+    {
+      "section": "lena-extension",
+      "ordinal": 2,
+      "from": "Якурим",
+      "to": "Лена Восточная",
+      "evenMinutes": 5,
+      "oddMinutes": 5
+    }
+  ]
+}

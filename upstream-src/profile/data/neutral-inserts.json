@@ -1,0 +1,250 @@
+{
+  "title": "Нейтральные вставки на участке Тайшет — Коршуниха",
+  "source": "Фотография ведомости, предоставленная пользователем",
+  "precision": "Начало указанного пикета; точная точка знака внутри пикета не указана",
+  "records": [
+    {
+      "from": "Тайшет",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 6,
+      "picket": 4
+    },
+    {
+      "from": "Тайшет",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 58,
+      "picket": 4
+    },
+    {
+      "from": "Тайшет",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 116,
+      "picket": 8
+    },
+    {
+      "from": "Тайшет",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 144,
+      "picket": 7
+    },
+    {
+      "from": "Тайшет",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 175,
+      "picket": 3
+    },
+    {
+      "from": "Тайшет",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 230,
+      "picket": 7
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Коршуниха",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 283,
+      "picket": 6
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Коршуниха",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 340,
+      "picket": 7
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Коршуниха",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 365,
+      "picket": 5
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Коршуниха",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 405,
+      "picket": 2
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Коршуниха",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 460,
+      "picket": 3
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Коршуниха",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 504,
+      "picket": 6
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Коршуниха",
+      "sector": 12,
+      "way": 2,
+      "direction": "even",
+      "km": 546,
+      "picket": 6
+    },
+    {
+      "from": "Коршуниха",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 546,
+      "picket": 6
+    },
+    {
+      "from": "Коршуниха",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 504,
+      "picket": 4
+    },
+    {
+      "from": "Коршуниха",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 460,
+      "picket": 5
+    },
+    {
+      "from": "Коршуниха",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 405,
+      "picket": 2
+    },
+    {
+      "from": "Коршуниха",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 365,
+      "picket": 5
+    },
+    {
+      "from": "Коршуниха",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 340,
+      "picket": 7
+    },
+    {
+      "from": "Коршуниха",
+      "to": "Вихоревка",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 283,
+      "picket": 5
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Тайшет",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 247,
+      "picket": 2
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Тайшет",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 230,
+      "picket": 5
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Тайшет",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 176,
+      "picket": 5
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Тайшет",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 144,
+      "picket": 7
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Тайшет",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 115,
+      "picket": 2
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Тайшет",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 58,
+      "picket": 2
+    },
+    {
+      "from": "Вихоревка",
+      "to": "Тайшет",
+      "sector": 12,
+      "way": 1,
+      "direction": "odd",
+      "km": 7,
+      "picket": 5
+    }
+  ]
+}

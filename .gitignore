@@ -4,4 +4,3 @@ local.properties
 app/src/main/assets/upstream/
 *.jks
 *.keystore
-upstream-src/

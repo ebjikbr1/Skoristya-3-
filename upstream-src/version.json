@@ -1,0 +1,22 @@
+{
+  "version": "2.14.133",
+  "date": "2026-12-01",
+  "summary": "Крупнее расстояние слева в нижней строке профиля",
+  "dataVersions": {
+    "speeds": 2,
+    "segments": 1,
+    "brakeTests": 1,
+    "winterTests": 1,
+    "crossings": 1,
+    "railwayStations": 2,
+    "scheduleSections": 2,
+    "breakPlaces": 1,
+    "adminData": 1,
+    "curveInspections": 1,
+    "locomotives": 4,
+    "neutralInserts": 3,
+    "runningTimes": 1,
+    "offlineCache": 99
+  },
+  "updatedAt": "2026-12-01T00:00:00.000Z"
+}

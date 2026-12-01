@@ -1,0 +1,71 @@
+.tracker .stopwatch-panel{position:absolute;z-index:20;width:290px;padding:10px;border:1px solid #b9cedd;border-radius:12px;background:#fff;color:#17202a;box-shadow:0 8px 24px #102f4950}
+.tracker .stopwatch-panel[hidden]{display:none}
+.tracker .stopwatch-panel output{display:block;margin:0 0 8px;font:700 36px/1.1 Arial,sans-serif;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.tracker .stopwatch-panel>div{display:flex;gap:10px}
+.tracker .stopwatch-panel button{flex:1;min-width:0;border:0;border-radius:8px;padding:10px 4px;background:#125d98;color:#fff;font:700 22px/1.1 Arial,sans-serif;cursor:pointer}
+.tracker .stopwatch-panel #stopwatchReset{background:#e5edf3;color:#17344a}
+.tracker .stopwatch-panel.signal{animation:stopwatch-signal .25s linear 6}
+@keyframes stopwatch-signal{50%{background:#fff000;color:#102f49;box-shadow:0 0 0 4px #fff00080}}
+.tracker-head>*{order:3}
+.tracker-head .coord{order:0;min-width:0!important}
+.tracker-head{padding-right:clamp(180px,20vw,280px);gap:3%}
+.tracker-head .clock{order:5;position:absolute!important;right:0;top:0;font-size:1.65em;min-width:8ch;min-height:1.3em;line-height:1.3;color:transparent!important;font-variant-numeric:tabular-nums;cursor:pointer}
+.tracker-head .clock::after{content:attr(data-moscow-time);position:absolute;inset:0;color:#eee;text-align:right;white-space:nowrap;pointer-events:none}
+.tracker-head .gps{order:2}
+.tracker-head .stopwatch-panel{position:absolute;left:0;right:auto;top:calc(100% + 6px);width:290px;max-width:none}
+.landscape-list .warning-delete-all{display:block;margin:0 0 12px auto;padding:8px 12px;border:1px solid #bf3944;border-radius:5px;background:#fff;color:#ac2634;font-size:14px;cursor:pointer}
+
+/* Both signs occupy real header space, with wrapping instead of overlap. */
+.tracker{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:2px 3.7%;container-type:inline-size}
+.tracker .tracker-head{position:relative;inset:auto;width:100%;height:auto;min-width:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 8px;font-size:clamp(13px,2.45cqw,27px);z-index:4}
+.tracker .tracker-head>button{flex:0 0 auto;font-size:1em;line-height:1.15;min-width:0;padding:3px 2px;white-space:nowrap}
+.tracker .tracker-head .coord{flex:0 0 auto!important;overflow:visible!important;text-overflow:clip!important;min-width:0!important;font-weight:700}
+.tracker .tracker-head .map-location-button,.tracker .tracker-head .source-category-button{font-size:1em;padding:3px 5px;min-width:0}
+.tracker .tracker-head .map-location-button{order:1}
+.tracker .tracker-head .clock{position:relative!important;inset:auto;min-width:8ch;font-size:1em!important;min-height:1.3em;padding:0}
+.tracker .tracker-head .speed-signs{order:4;display:flex;flex:none;align-items:center;gap:4px}
+.tracker .speed-signs button{position:static;transform:none;display:grid;place-items:center;width:2.6em;height:2.6em;border:clamp(3px,.32em,7px) solid #e21c27;border-radius:50%;background:#fff;color:#171717;font:800 1em/1 Arial,sans-serif;box-shadow:0 2px 5px #0005;padding:0;cursor:pointer}
+.tracker .speed-signs .actual-speed{border-color:#20aa49}
+.tracker .speed-signs .actual-speed[data-level="unknown"]{border-color:#888}
+.tracker .speed-signs .actual-speed[data-level="warning"],.tracker .speed-signs .actual-speed[data-level="near"]{border-color:#ffd500}
+.tracker .speed-signs .actual-speed[data-level="near"]{animation:actual-speed-flash .5s steps(1,end) infinite}
+@keyframes actual-speed-flash{50%{border-color:#666;background:#fff1a0}}
+.tracker .tracker-canvas{position:relative;inset:auto;grid-row:2;min-height:0;min-width:0;width:100%;height:100%;display:block}
+.tracker .tracker-bottom{position:relative;inset:auto;grid-row:3;min-width:0;width:100%;height:auto;min-height:30px}
+
+/* Single permitted-speed circle centred; actual GPS speed is numeric below. */
+.tracker .tracker-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:3px 8px;align-items:center}
+.tracker .tracker-head-left,.tracker .tracker-head-right{display:flex;align-items:center;min-width:0;gap:clamp(3px,1cqw,12px);flex-wrap:wrap;order:0;grid-row:1}
+.tracker .tracker-head-left{grid-column:1;justify-content:flex-start}
+.tracker .tracker-head-right{grid-column:3;justify-content:flex-end}
+.tracker .tracker-head .speed-signs{grid-column:2;grid-row:1;justify-self:center;order:0}
+.tracker .tracker-head-left>button,.tracker .tracker-head-right>button{flex:0 0 auto;min-width:0;font-size:1em;line-height:1.15;padding:3px 2px;white-space:nowrap}
+.tracker .tracker-head .map-location-button{font-size:1.2em;padding:2px 7px}
+.tracker .tracker-head .source-category-button{font-size:.85em}
+.tracker .tracker-head .clock{order:5}
+.tracker .tracker-bottom .actual-speed{border:0;background:none;color:#eee;box-shadow:none;border-radius:0;min-width:2ch;font-weight:700;font-variant-numeric:tabular-nums}
+.trip-history-row{display:flex;gap:6px;align-items:stretch;min-width:0}
+.trip-history-row .trip-history-card{display:block;flex:1;min-width:0;font-size:14px;white-space:normal;overflow-wrap:anywhere;padding:9px}
+.trip-history-delete{flex:0 0 36px;border:1px solid #bf3944;border-radius:6px;background:#fff;color:#ac2634;font-size:18px}
+
+/* Compact profile layout: the speed sign is an overlay, not the header row height. */
+.tracker{padding-top:0;padding-bottom:0;row-gap:0}
+.tracker .tracker-head{grid-template-columns:minmax(0,1fr) calc(2.6em + 12px) minmax(0,1fr);min-height:1.7em;align-items:center;overflow:visible}
+.tracker .tracker-head .speed-signs{position:absolute;grid-area:auto;justify-self:auto;top:0;left:50%;right:auto;bottom:auto;transform:translateX(-50%);z-index:5;margin:0}
+.tracker .tracker-head-right{gap:clamp(2px,.6cqw,8px)}
+.tracker .tracker-head .clock{font-size:1.25em!important;font-weight:700;line-height:1.05;min-height:1.1em;min-width:8ch;flex:0 0 auto}
+.tracker .tracker-canvas{margin:0}
+.tracker .tracker-bottom{margin:0;gap:clamp(3px,1%,12px)}
+
+/* The absolute sign uses the whole header, while equal grid columns reserve clearance on both sides. */
+.tracker .tracker-head-left,.tracker .tracker-head-right{max-width:100%;flex-wrap:wrap}
+@container (max-width:720px){.tracker .tracker-head-right{gap:2px 4px}.tracker .tracker-head-right>button:not(.clock){font-size:.88em}.tracker .tracker-head .source-category-button{font-size:.78em;padding-inline:3px}}
+
+/* Read-only paper running-time form. */
+.running-form-modal .body{overflow:auto}.running-form-modal .run-form-paper{background:#fffef8;color:#222;padding:8px}.run-form-paper h3{font-size:16px;margin:0 0 6px;text-align:center}.run-form-paper p{margin:6px 0;font-size:12px}.run-form-table{border-collapse:collapse;width:100%;table-layout:fixed;font:clamp(10px,2.4vw,14px)/1.25 Arial,sans-serif;color:#222}.run-form-table th,.run-form-table td{border:1px solid #555;padding:4px 2px;text-align:center;overflow-wrap:anywhere}.run-form-table th:nth-child(1){width:6%}.run-form-table th:nth-child(2){width:34%}.run-form-table th:nth-child(3),.run-form-table th:nth-child(4){width:11%}.run-form-table th:nth-child(5){width:13%}.run-form-table td:nth-child(2),.run-form-table td:nth-child(6){text-align:left}.run-form-table .run-filled td:nth-child(5){font-weight:700;font-size:1.2em;background:#e5f1e5}.run-form-table .run-filled td.run-late{background:#ffe8ae}.run-form-table .run-issue{display:block;font-size:.85em;color:#78500b}.run-form-options{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}.run-form-options button{min-width:42px;padding:6px}.running-form-modal footer{flex-wrap:wrap}
+
+.tracker .tracker-head .map-location-button[data-action="distance-pin"]{order:3;margin-inline-start:clamp(10px,1.8cqw,24px)}
+
+/* Current coordinate and lower-left distance: match the green map labels. */
+.tracker .tracker-head .coord,.tracker .tracker-bottom button[data-action="position"]{font-size:1.5em;color:#62eb70;text-shadow:-1px -1px 0 #171717,1px -1px 0 #171717,-1px 1px 0 #171717,1px 1px 0 #171717;line-height:1.1;font-variant-numeric:tabular-nums}
+.tracker .tracker-head .coord{max-width:100%;white-space:normal;overflow-wrap:anywhere}

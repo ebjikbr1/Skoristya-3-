@@ -1,0 +1,13 @@
+:root{--profile-blue:#102f49;--profile-accent:#125d98;--profile-bg:#eef3f6}
+.topbar,.tabs,.drawer-head,.modal header{background:var(--profile-blue)}
+.tabs button.active{border-bottom-color:#62b5ef}
+.fab,.action{background:var(--profile-accent)}
+.quiet,.row button,.simple-page .back{color:var(--profile-accent)}
+.drawer{background:var(--profile-bg)}
+.drawer button{background:#fff;color:#17202a;border-bottom:1px solid #d7e0e7}
+.settings-page,.screen-page,.paper{background:var(--profile-bg)}
+.settings-row{color:#17202a}
+.settings-row input[type=checkbox]{accent-color:var(--profile-accent)}
+.tracker-bottom .speeds-link{border:1px solid #b9ced9;border-radius:8px;padding:4px 9px;color:#fff;font-size:.65em;background:#125d98}
+#tracker-clock[data-shared-clock]{position:relative;color:transparent!important;min-width:10ch;font-variant-numeric:tabular-nums}
+#tracker-clock[data-shared-clock]::after{content:attr(data-shared-clock);position:absolute;inset:0;color:#eee;text-align:right;white-space:nowrap;pointer-events:none}

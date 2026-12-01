@@ -10,17 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check upstream access
-        env:
-          UPSTREAM_TOKEN: ${{ secrets.UPSTREAM_READ_TOKEN }}
-        run: test -n "$UPSTREAM_TOKEN" || { echo "::error::Set UPSTREAM_READ_TOKEN in repository Actions secrets"; exit 1; }
-      - uses: actions/checkout@v4
-        with:
-          repository: ebjikbr1/skorostya-2
-          ref: 1549138ef9255a4628d3178d7e81722d16cbcaac
-          path: upstream-src
-          token: ${{ secrets.UPSTREAM_READ_TOKEN }}
-          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

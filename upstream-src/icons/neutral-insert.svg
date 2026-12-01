@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 378" role="img" aria-label="Нейтральная вставка">
+  <path d="M189 1 377 189 189 377 1 189Z" fill="#fff" stroke="#171717" stroke-width="2"/>
+  <path d="M189 18 360 189 189 360 18 189Z" fill="#086ba6" stroke="#242424" stroke-width="16"/>
+  <rect x="112" y="113" width="54" height="52" rx="5" fill="#fff"/>
+  <rect x="212" y="113" width="54" height="52" rx="5" fill="#fff"/>
+  <rect x="112" y="213" width="154" height="52" rx="5" fill="#fff"/>
+  <g fill="none" stroke="#222" stroke-width="2.5">
+    <circle cx="139" cy="139" r="15"/>
+    <circle cx="239" cy="139" r="15"/>
+    <circle cx="139" cy="239" r="15"/>
+    <circle cx="189" cy="239" r="15"/>
+    <circle cx="239" cy="239" r="15"/>
+  </g>
+</svg>

@@ -1,0 +1,2 @@
+/* Address routing only. No theme injection or style overlay. */
+(()=>{const cream=true,names=new Set(["home","speeds","speed-viewer","profile-shell-v12","schedule","pzv-pzo","vu45","documents","logical-schemes","settings-menu","settings","stopwatch-settings","more","suggestions","updates","offline-home","poehali-source-v7","data-editor"]);window.railPage=(url)=>{if(!cream)return url;return String(url).replace(/(^|\/)([^/?#]+)\.html(?=[?#]|$)/,(m,lead,name)=>names.has(name)?lead+name+'-krem.html':m)};})();
