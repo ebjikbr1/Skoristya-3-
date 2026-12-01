@@ -1,0 +1,13 @@
+html,body{overflow:hidden!important;margin:0!important}
+.tracker-wrap,.portrait-flipped .tracker-wrap{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
+.tracker-wrap ~ .modal-shade,.portrait-flipped .tracker-wrap ~ .modal-shade{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
+.tracker-head button:not([data-action="source-route"]):not([data-action="source-category"]):not([data-action="toggle-way"]):not([data-action="toggle-even"]):not([data-action="center-train"]):not(.coord){display:none!important}
+.tracker-bottom button:not(.actual-speed):not([data-action="position"]){display:none!important}
+.tracker-bottom>span:not(#pin-remaining){display:none!important}
+.tracker .train-target,.tracker .length-overlay,.tracker .stopwatch-overlay,.tracker .trip-actions{display:none!important}
+.tracker-head .coord,.tracker-bottom [data-action="position"],.tracker-bottom .actual-speed{pointer-events:none}
+.tracker-head{gap:2%!important;left:2%!important;right:2%!important}
+.tracker-head-left,.tracker-head-right{gap:4px!important}
+.modal-shade .modal{max-height:100%!important;max-width:100%!important;overflow:auto!important}
+.gps-notice{pointer-events:none!important}
+.mini-stale .actual-speed,.mini-stale .tracker-head .coord,.mini-stale .current-speed-limit,.mini-stale [data-action="position"],.mini-stale #pin-remaining{visibility:hidden!important}

@@ -1,0 +1,39 @@
+name: Build MINI APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check upstream access
+        env:
+          UPSTREAM_TOKEN: ${{ secrets.UPSTREAM_READ_TOKEN }}
+        run: test -n "$UPSTREAM_TOKEN" || { echo "::error::Set UPSTREAM_READ_TOKEN in repository Actions secrets"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: ebjikbr1/skorostya-2
+          ref: 1549138ef9255a4628d3178d7e81722d16cbcaac
+          path: upstream-src
+          token: ${{ secrets.UPSTREAM_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: python3 tools/prepare_assets.py upstream-src
+      - run: node --check app/src/main/assets/upstream/mini-original.js && node --input-type=module --check < app/src/main/assets/upstream/profile/app-v12.js
+      - run: gradle :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Skorostya-MINI-test
+          path: app/build/outputs/apk/debug/app-debug.apk

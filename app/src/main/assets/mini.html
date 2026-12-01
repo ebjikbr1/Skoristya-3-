@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>Скоростя MINI</title>
+<style>
+html,body{margin:0;padding:0;overflow-x:hidden;overflow-y:auto;background:transparent}html{scrollbar-width:none}
+#rail-mini-toggle{display:none!important}
+#rail-mini-panel{position:relative!important;inset:auto!important;width:100%!important;margin:0!important;box-shadow:none!important}
+#profileFrame{position:absolute;left:0;top:0;width:100%;height:160px;border:0;visibility:hidden;pointer-events:none}
+#profileFrame.open{position:relative;display:block;visibility:visible;pointer-events:auto;margin-top:3px}
+#start{background:#e8cba4;color:#39251a;padding:8px;font:14px Arial}
+</style></head><body><div id="start">Загрузка офлайн-профиля…</div>
+<script>
+window.__speedsProfileShell=true;window.__railMiniBackground=true;window.__railMiniNative=true;
+window.miniLength=MiniNative.trainLength();
+try{sessionStorage.setItem('speeds2-mini-open-v1','1')}catch(e){}
+let last=null,expanded=false,frame,lastHeight=0,lastModal=false;
+window.railMiniEnableBackground=()=>{};
+window.miniConfigure=()=>{try{frame.contentWindow.railMiniNativeLength?.(miniLength)}catch(e){}};
+window.miniLocation=p=>{last=p;try{frame.contentWindow.__miniFix?.(p)}catch(e){}};
+window.miniError=code=>{last=null;try{frame.contentWindow.__miniError?.(code)}catch(e){}};
+window.miniToggle=()=>{expanded=!expanded;layout();if(!expanded)window.scrollTo(0,0)};
+function layout(){
+ const p=document.getElementById('rail-mini-panel');if(!p||!frame)return;
+ const height=Math.ceil(p.getBoundingClientRect().height);if(!height)return;
+ document.getElementById('start').hidden=true;
+ frame.classList.toggle('open',expanded);frame.style.height=height+'px';
+ const modal=expanded&&frame.contentDocument?.querySelector('.modal-shade');
+ if(modal)frame.style.height=Math.max(height,310)+'px';
+ const requested=Math.ceil(height+(expanded?frame.getBoundingClientRect().height+3:0));
+ if(requested!==lastHeight){lastHeight=requested;MiniNative.resize(requested);}
+ const hasModal=!!modal;if(hasModal!==lastModal){lastModal=hasModal;MiniNative.focusable(hasModal);if(hasModal)frame.scrollIntoView({block:"end"});}
+}
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame?.contentWindow)return;if(e.data?.type==='PREVIEW_READY'){miniConfigure();if(last&&Date.now()-last.timestamp<15000)miniLocation(last);layout();}});
+</script><script src="/mini-original.js"></script><script>
+frame=document.createElement('iframe');frame.id='profileFrame';frame.title='Мини-профиль';frame.src='/profile/mini-profile.html';document.body.append(frame);
+const panel=document.getElementById('rail-mini-panel');if(panel)new ResizeObserver(layout).observe(panel);
+frame.addEventListener('load',()=>{miniConfigure();if(last&&Date.now()-last.timestamp<15000)miniLocation(last);layout()});
+setInterval(layout,500);
+</script></body></html>
